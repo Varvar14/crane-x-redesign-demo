@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Получить КП — IKSCRANE | демо редизайна</title>
+  <meta name="description" content="Заявка на расчёт КП по башенному крану. Демо редизайна IKSCRANE." />
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="IKSCRANE — на главную">
+        <img src="assets/img/logo.png" alt="" width="64" height="52" />
+        <span class="logo__text">
+          <strong>IKSCRANE</strong>
+          <em>башенные краны</em>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="Основное меню">
+        <a href="arenda.html">Аренда</a>
+        <a href="index.html#catalog">Каталог</a>
+        <a href="contacts.html" aria-current="page">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <a class="phone" href="tel:+74993900304">8 (499) 390-03-04</a>
+        <button class="burger" type="button" data-burger aria-label="Открыть меню" aria-expanded="false">
+          <span class="burger__icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" data-mobile-nav>
+    <a href="arenda.html">Аренда</a>
+    <a href="index.html#catalog">Каталог</a>
+    <a href="contacts.html">Контакты</a>
+    <a href="tel:+74993900304">8 (499) 390-03-04</a>
+  </nav>
+
+  <section class="page-hero page-hero--photo">
+    <div class="page-hero__media" aria-hidden="true">
+      <img src="assets/img/section-site.jpg" alt="" />
+    </div>
+    <div class="container">
+      <h1>Получить расчёт КП</h1>
+      <p>Опишите объект — менеджер свяжется в рабочее время. Цель: КП за 2 часа.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="reveal">
+        <div class="section-head">
+          <span class="eyebrow">Связь</span>
+          <h2>Как с нами связаться</h2>
+        </div>
+        <ul class="checklist">
+          <li><a href="tel:+74993900304"><strong>8 (499) 390-03-04</strong></a> — звонок</li>
+          <li>КП за 2 часа в рабочее время</li>
+          <li>Реквизиты ООО «ПСГ» и договорный пакет — вместе с КП</li>
+        </ul>
+        <p class="note">Это демо редизайна: форма подтверждает заявку только в браузере, без отправки на сервер.</p>
+      </div>
+      <form class="form reveal" data-lead-form>
+        <div class="form-grid">
+          <label for="c-name">Имя</label>
+          <input id="c-name" name="name" required />
+          <label for="c-phone">Телефон</label>
+          <input id="c-phone" name="phone" type="tel" required />
+          <label for="c-email">Email для КП</label>
+          <input id="c-email" name="email" type="email" class="full" />
+          <label for="c-intent">Интерес</label>
+          <select id="c-intent" name="intent" class="full">
+            <option value="arenda">Аренда</option>
+            <option value="prodazha">Продажа</option>
+            <option value="parts">Запчасти</option>
+            <option value="other">Другое</option>
+          </select>
+          <label for="c-capacity">Грузоподъёмность</label>
+          <select id="c-capacity" name="capacity" class="full">
+            <option value="">Если знаете</option>
+            <option>4–6 т</option>
+            <option>8 т</option>
+            <option>10 т</option>
+            <option>12 т</option>
+            <option>16–18 т</option>
+            <option>20–24 т</option>
+          </select>
+          <label for="c-model">Модель</label>
+          <input id="c-model" name="model" class="full" placeholder="Например Zoomlion TC6013-8A" />
+          <label for="c-comment">Объект / комментарий</label>
+          <textarea id="c-comment" name="comment" class="full" rows="3"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Отправить заявку</button>
+        <small>Демо: заявка не уходит на сервер.</small>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span><a href="index.html">← На главную демо</a></span>
+      <span>© 2026 IKSCRANE / ООО «ПСГ»</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Быстрые действия">
+    <a class="btn btn-ghost" href="tel:+74993900304">Позвонить</a>
+    <a class="btn btn-outline mobile-bar__catalog" href="index.html#catalog">Каталог</a>
+    <a class="btn btn-primary" href="#c-name">Форма КП</a>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const capacity = params.get("capacity");
+      const intent = params.get("intent");
+      if (capacity) {
+        const sel = document.getElementById("c-capacity");
+        if (sel) {
+          const opt = Array.from(sel.options).find((o) => o.value.includes(capacity) || o.text.includes(capacity));
+          if (opt) sel.value = opt.value;
+        }
+      }
+      if (intent) {
+        const sel = document.getElementById("c-intent");
+        if (sel && Array.from(sel.options).some((o) => o.value === intent)) sel.value = intent;
+      }
+    })();
+  </script>
+</body>
+</html>
