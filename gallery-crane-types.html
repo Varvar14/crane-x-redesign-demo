@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Варианты фото кранов по типам | IKSCRANE демо</title>
+  <meta name="description" content="Визуальная галерея кандидатов на замену фото: безоголовочный, оголовочный, быстромонтируемый, luffing, атмосфера." />
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="icon" href="assets/img/favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand: #e86a12;
+      --brand-dark: #c4530a;
+      --ink: #141c24;
+      --ink-soft: #3a4654;
+      --steel: #5b6b7c;
+      --line: #d0d7e0;
+      --paper: #f2f4f6;
+      --white: #ffffff;
+      --ok: #1f7a45;
+      --ok-bg: #e8f6ee;
+      --warn: #9a6b00;
+      --warn-bg: #fff6dd;
+      --skip: #6b7380;
+      --skip-bg: #eef1f4;
+      --font-display: "Oswald", "Arial Narrow", sans-serif;
+      --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+      --max: 1200px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background:
+        radial-gradient(1100px 480px at 8% -8%, rgba(232, 106, 18, 0.07), transparent 55%),
+        linear-gradient(180deg, #eceff2 0%, var(--paper) 42%, #e4e9ee 100%);
+      line-height: 1.5;
+      font-size: 16px;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(242, 244, 246, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar__inner {
+      display: flex; flex-wrap: wrap; gap: 12px 24px;
+      align-items: center; justify-content: space-between;
+      padding: 14px 0;
+    }
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase; font-size: 1.15rem;
+    }
+    .brand span { color: var(--brand); }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 0.92rem; color: var(--ink-soft); }
+    .nav a:hover { color: var(--brand-dark); }
+    .hero-intro { padding: 36px 0 10px; }
+    .hero-intro h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.15;
+    }
+    .hero-intro p { margin: 0; max-width: 70ch; color: var(--ink-soft); }
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin: 18px 0 8px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 600;
+    }
+    .pill--ok { background: var(--ok-bg); color: var(--ok); }
+    .pill--warn { background: var(--warn-bg); color: var(--warn); }
+    .pill--skip { background: var(--skip-bg); color: var(--skip); }
+    .pill--id {
+      background: #e8edf3; color: var(--ink);
+      font-family: ui-monospace, Consolas, monospace;
+    }
+    section.type-block {
+      padding: 28px 0 8px;
+      border-top: 1px solid var(--line);
+      margin-top: 18px;
+    }
+    section.type-block:first-of-type { border-top: 0; margin-top: 8px; }
+    .type-head h2 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      letter-spacing: 0.03em; text-transform: uppercase;
+    }
+    .type-head p { margin: 0 0 18px; color: var(--ink-soft); max-width: 75ch; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .card__media {
+      aspect-ratio: 4 / 3;
+      background: #d8dee6;
+      overflow: hidden;
+    }
+    .card__media img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+    }
+    .card__body { padding: 14px 14px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card__meta { display: flex; flex-wrap: wrap; gap: 6px; }
+    .card__file {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.78rem; color: var(--steel); word-break: break-all;
+    }
+    .card__label { margin: 0; font-size: 0.95rem; color: var(--ink); }
+    .card__note { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }
+    .empty {
+      padding: 20px; border: 1px dashed var(--line); border-radius: 6px;
+      color: var(--ink-soft); background: rgba(255,255,255,0.55);
+    }
+    footer {
+      margin-top: 40px; padding: 24px 0 40px;
+      border-top: 1px solid var(--line);
+      color: var(--steel); font-size: 0.9rem;
+    }
+    footer a { color: var(--brand-dark); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="index.html">IKS<span>CRANE</span> · галерея</a>
+      <nav class="nav" aria-label="Типы кранов">
+        <a href="#flat">Безоголовочный</a>
+        <a href="#topkit">Оголовочный</a>
+        <a href="#self">Быстромонтируемый</a>
+        <a href="#luffing">Luffing</a>
+        <a href="#hero">Атмосфера</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="hero-intro">
+      <h1>Варианты фото кранов</h1>
+      <p>
+        Сначала смотрите картинки по типам, которые используются на Crane-X.
+        Метка <strong>подходит</strong> — силуэт типа читается уверенно;
+        <strong>спорно</strong> — тип сомнителен, ракурс / качество / не тот предмет.
+        ID вида <strong>О1</strong> — для обсуждения замены.
+      </p>
+      <div class="legend" aria-label="Легенда">
+        <span class="pill pill--ok">подходит</span>
+        <span class="pill pill--warn">спорно</span>
+        <span class="pill pill--id">О1…</span>
+      </div>
+    </div>
+
+    <section class="type-block" id="flat">
+      <div class="type-head">
+        <h2>Безоголовочный (flat-top)</h2>
+        <p>Нет «шапки» / A-frame над стрелой. Силуэт плоский сверху. Сейчас в демо: model-1, model-2.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card__media"><img src="assets/img/model-1.jpg" alt="О1 — текущий model-1 flat-top" loading="lazy" width="800" height="600" /></div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">О1</span>
+              <span class="pill pill--ok">подходит</span>
+            </div>
+            <p class="card__label">Безоголовочный · сейчас в каталоге демо</p>
+            <p class="card__file">assets/img/model-1.jpg (= catalog-flat-top.jpg)</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media"><img src="assets/img/model-2.jpg" alt="О2 — текущий model-2 flat-top" loading="lazy" width="800" height="600" /></div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">О2</span>
+              <span class="pill pill--ok">подходит</span>
+            </div>
+            <p class="card__label">Безоголовочный · второй слот демо</p>
+            <p class="card__file">assets/img/model-2.jpg (= catalog-flat-top-2.jpg)</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media"><img src="assets/img/gallery/pexels-35705783.jpg" alt="О3 — Liebherr flat-top на высотке" loading="lazy" width="800" height="600" /></div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">О3</span>
+              <span class="pill pill--ok">подходит</span>
+            </div>
+            <p class="card__label">Безоголовочный · Liebherr EC-B, читаемый силуэт</p>
+            <p class="card__file">gallery/pexels-35705783.jpg</p>
+            <p class="card__note">На фоне справа — luffing (см. раздел Luffing).</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media"><img src="assets/img/gallery/pexels-10307855.jpg" alt="О4 — тёмно-синий flat-top" loading="lazy" width="800" height="600" /></div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">О4</span>
+              <span class="pill pill--ok">подходит</span>
+            </div>
+            <p class="card__label">Безоголовочный · городской объект, пасмурно</p>
+            <p class="card__file">gallery/pexels-10307855.jpg</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media"><img src="assets/img/gallery/pexels-11654554.jpg" alt="О5 — жёлтый flat-top у небоскрёба" loading="lazy" width="800" height="600" /></div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">О5</span>
+              <span class="pill pill--ok">подходит</span>
+            </div>
+            <p class="card__label">Безоголовочный · низкий ракурс, жёлтый кран</p>
+            <p class="card__file">gallery/pexels-11654554.jpg</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media"><img src="assets/img/gallery/pexels-10637295.jpg" alt="О6 — flat-top снизу, противовес" loading="lazy" width="800" height="600" /></div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">О6</span>
+              <span class="pill pill--ok">подходит</span>
+            </div>
+            <p class="card__label">Безоголовочный · вертикальный кадр, противовес</p>
+            <p class="card__file">gallery/pexels-10637295.jpg</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media"><img src="assets/img/gallery/pexels-32577702.jpg" alt="О7 — жёлтый flat-top в синее небо" loading="lazy" width="800" height="600" /></div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">О7</span>
+              <span class="pill pill--ok">подходит</span>
+            </div>
+            <p class="card__label">Безоголовочный · снизу вверх, синее небо</p>
+            <p class="card__file">gallery/pexels-32577702.jpg</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="type-block" id="topkit">
+      <div class="type-head">
+        <h2>Оголовочный (topkit)</h2>
+        <p>Есть оголовок / «шапка» над стрелой и оттяжки. Сейчас в демо: model-4.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card__media"><img src="assets/img/model-4.jpg" alt="О8 — текущий model-4 topkit" loading="lazy" width="800" height="600" /></div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">О8</span>
+              <span class="pill pill--ok">подходит</span>
+            </div>
+            <p class="card__label">Оголовочный · сейчас в каталоге демо</p>
+            <p class="card__file">assets/img/model-4.jpg (= catalog-topkit.jpg)</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media"><img src="assets/img/gallery/pexels-14341055.jpg" alt="О9 — оранжевый topkit на здании" loading="lazy" width="800" height="600" /></div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">О9</span>
+              <span class="pill pill--ok">подходит</span>
+            </div>
+            <p class="card__label">Оголовочный · учебный силуэт, оранжевый</p>
+            <p class="card__file">gallery/pexels-14341055.jpg</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media"><img src="assets/img/gallery/pexels-10923309.jpg" alt="О10 — topkit ржавый" loading="lazy" width="800" height="600" /></div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">О10</span>
+              <span class="pill pill--warn">спорно</span>
+            </div>
+            <p class="card__label">Оголовочный · тип верный, но «изношенный» вид</p>
+            <p class="card__file">gallery/pexels-10923309.jpg</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media"><img src="assets/img/gallery/pexels-35997062.jpg" alt="О11 — близкий кадр стрелы / груза" loading="lazy" width="800" height="600" /></div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">О11</span>
+              <span class="pill pill--warn">спорно</span>
+            </div>
+            <p class="card__label">Оголовочный / процесс · силуэт типа слабо читается</p>
+            <p class="card__file">gallery/pexels-35997062.jpg</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="type-block" id="self">
+      <div class="type-head">
+        <h2>Быстромонтируемый (self-erecting)</h2>
+        <p>Компактный / мобильный профиль. Кандидаты в архиве слабые — основной вариант сейчас model-3.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card__media"><img src="assets/img/model-3.jpg" alt="О12 — текущий model-3 self-erecting" loading="lazy" width="800" height="600" /></div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">О12</span>
+              <span class="pill pill--ok">подходит</span>
+            </div>
+            <p class="card__label">Быстромонтируемый · сейчас в каталоге демо</p>
+            <p class="card__file">assets/img/model-3.jpg (= catalog-self-erecting.jpg)</p>
+            <p class="card__note">Лучший (и почти единственный) чистый силуэт в наборе.</p>
+          </div>
+        </article>
+      </div>
+      <p class="empty" style="margin-top:16px">Дополнительных сильных кандидатов в <code>_candidates</code> нет — sun/hq и off-topic пропущены.</p>
+    </section>
+
+    <section class="type-block" id="luffing">
+      <div class="type-head">
+        <h2>Luffing (стреловой / luffing-jib)</h2>
+        <p>Отдельных сильных кадров почти нет. Ниже — кадр, где luffing виден вторым планом.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card__media"><img src="assets/img/gallery/pexels-35705783.jpg" alt="О13 — luffing на фоне flat-top" loading="lazy" width="800" height="600" /></div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">О13</span>
+              <span class="pill pill--warn">спорно</span>
+            </div>
+            <p class="card__label">Luffing · только справа на фоне (главный — flat-top)</p>
+            <p class="card__file">gallery/pexels-35705783.jpg</p>
+            <p class="card__note">Не годится как «чистый» luffing для карточки типа — только референс.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="type-block" id="hero">
+      <div class="type-head">
+        <h2>Атмосфера / hero (не типизировано)</h2>
+        <p>Для splash/hero/секций: бригада, объект, закат. Не привязаны к типу крана.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card__media"><img src="assets/img/hero.jpg" alt="О14 — текущий hero" loading="lazy" width="800" height="600" /></div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">О14</span>
+              <span class="pill pill--ok">подходит</span>
+            </div>
+            <p class="card__label">Hero · сейчас на главной (flat-top + бригада IKSCRANE)</p>
+            <p class="card__file">assets/img/hero.jpg</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media"><img src="assets/img/gallery/pexels-2219024b.jpg" alt="О15 — атмосфера объекта" loading="lazy" width="800" height="600" /></div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">О15</span>
+              <span class="pill pill--warn">спорно</span>
+            </div>
+            <p class="card__label">Атмосфера · бетонирование, крана нет</p>
+            <p class="card__file">gallery/pexels-2219024b.jpg</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media"><img src="assets/img/gallery/pexels-585419.jpg" alt="О16 — рабочий и жёлтая мачта" loading="lazy" width="800" height="600" /></div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">О16</span>
+              <span class="pill pill--ok">подходит</span>
+            </div>
+            <p class="card__label">Атмосфера · человек + фрагмент крана</p>
+            <p class="card__file">gallery/pexels-585419.jpg</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media"><img src="assets/img/gallery/pixabay-crane-sky.jpg" alt="О17 — кран в небе" loading="lazy" width="800" height="600" /></div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">О17</span>
+              <span class="pill pill--ok">подходит</span>
+            </div>
+            <p class="card__label">Атмосфера · кран против неба (= section-arenda)</p>
+            <p class="card__file">gallery/pixabay-crane-sky.jpg</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media"><img src="assets/img/gallery/unsplash-crane-hd2.jpg" alt="О18 — unsplash crane hd2" loading="lazy" width="800" height="600" /></div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">О18</span>
+              <span class="pill pill--warn">спорно</span>
+            </div>
+            <p class="card__label">Атмосфера · проверить тип/акцент кадра</p>
+            <p class="card__file">gallery/unsplash-crane-hd2.jpg</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media"><img src="assets/img/gallery/unsplash-site.jpg" alt="О19 — сайт / объект" loading="lazy" width="800" height="600" /></div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">О19</span>
+              <span class="pill pill--warn">спорно</span>
+            </div>
+            <p class="card__label">Атмосфера · объект без акцента на тип крана</p>
+            <p class="card__file">gallery/unsplash-site.jpg</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media"><img src="assets/img/gallery/unsplash-crane-hd.jpg" alt="О20 — без крана, рабочие" loading="lazy" width="800" height="600" /></div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">О20</span>
+              <span class="pill pill--warn">спорно</span>
+            </div>
+            <p class="card__label">Атмосфера · крана нет (рабочие / арматура)</p>
+            <p class="card__file">gallery/unsplash-crane-hd.jpg</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media"><img src="assets/img/gallery/unsplash-crane2.jpg" alt="О21 — бригада на плите" loading="lazy" width="800" height="600" /></div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">О21</span>
+              <span class="pill pill--warn">спорно</span>
+            </div>
+            <p class="card__label">Атмосфера · бригада / плита, крана нет</p>
+            <p class="card__file">gallery/unsplash-crane2.jpg</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media"><img src="assets/img/gallery/pexels-1117452.jpg" alt="О22 — леса на закате" loading="lazy" width="800" height="600" /></div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">О22</span>
+              <span class="pill pill--warn">спорно</span>
+            </div>
+            <p class="card__label">Атмосфера · леса, не кран</p>
+            <p class="card__file">gallery/pexels-1117452.jpg</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media"><img src="assets/img/gallery/unsplash-crane1.jpg" alt="О23 — чертёж / инженер" loading="lazy" width="800" height="600" /></div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">О23</span>
+              <span class="pill pill--warn">спорно</span>
+            </div>
+            <p class="card__label">Атмосфера · инженер / чертёж, не кран</p>
+            <p class="card__file">gallery/unsplash-crane1.jpg</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Демо-галерея для выбора замены фото ·
+      <a href="index.html">назад на демо</a> ·
+      пропущены битые pixabay (tiny) и off-topic sun/hq без читаемого крана.
+    </div>
+  </footer>
+</body>
+</html>
