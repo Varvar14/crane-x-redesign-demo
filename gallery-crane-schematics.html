@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Схематики типов кранов | IKSCRANE демо</title>
+  <meta name="description" content="Оригинальные SVG-схемы для блока «Выберите кран под нагрузку и вылет»: оголовочный, безоголовочный, быстромонтируемый — по 3 варианта + референсы OEM." />
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="icon" href="assets/img/favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand: #e86a12;
+      --brand-dark: #c4530a;
+      --ink: #141c24;
+      --ink-soft: #3a4654;
+      --steel: #5b6b7c;
+      --line: #d0d7e0;
+      --paper: #f2f4f6;
+      --white: #ffffff;
+      --ok: #1f7a45;
+      --ok-bg: #e8f6ee;
+      --warn: #9a6b00;
+      --warn-bg: #fff6dd;
+      --rec: #0b5cab;
+      --rec-bg: #e8f1fb;
+      --font-display: "Oswald", "Arial Narrow", sans-serif;
+      --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+      --max: 1200px;
+      --crane-fill: #f0a04b;
+      --crane-steel: #e8ecf0;
+      --crane-ink: #15202b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background:
+        radial-gradient(1100px 480px at 8% -8%, rgba(232, 106, 18, 0.07), transparent 55%),
+        linear-gradient(180deg, #eceff2 0%, var(--paper) 42%, #e4e9ee 100%);
+      line-height: 1.5;
+      font-size: 16px;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(242, 244, 246, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar__inner {
+      display: flex; flex-wrap: wrap; gap: 12px 24px;
+      align-items: center; justify-content: space-between;
+      padding: 14px 0;
+    }
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase; font-size: 1.15rem;
+    }
+    .brand span { color: var(--brand); }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 0.92rem; color: var(--ink-soft); }
+    .nav a:hover { color: var(--brand-dark); }
+    .hero-intro { padding: 36px 0 10px; }
+    .hero-intro h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.15;
+    }
+    .hero-intro p { margin: 0 0 10px; max-width: 78ch; color: var(--ink-soft); }
+    .hero-intro a { color: var(--brand-dark); text-decoration: underline; }
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin: 18px 0 8px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 600;
+    }
+    .pill--ok { background: var(--ok-bg); color: var(--ok); }
+    .pill--warn { background: var(--warn-bg); color: var(--warn); }
+    .pill--rec { background: var(--rec-bg); color: var(--rec); }
+    .pill--id {
+      background: #e8edf3; color: var(--ink);
+      font-family: ui-monospace, Consolas, monospace;
+    }
+    .callout {
+      margin: 16px 0 8px;
+      padding: 14px 16px;
+      border: 1px solid #f0c48a;
+      background: #fff8f0;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+    .callout strong { color: var(--ink); }
+    section.type-block {
+      padding: 28px 0 8px;
+      border-top: 1px solid var(--line);
+      margin-top: 18px;
+    }
+    section.type-block:first-of-type { border-top: 0; margin-top: 8px; }
+    .type-head h2 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      letter-spacing: 0.03em; text-transform: uppercase;
+    }
+    .type-head p { margin: 0 0 18px; color: var(--ink-soft); max-width: 75ch; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .card--rec { border-color: #9ec0e8; box-shadow: 0 0 0 1px rgba(11, 92, 171, 0.12); }
+    .card__media {
+      aspect-ratio: 16 / 9;
+      background:
+        linear-gradient(180deg, #dfe6ee 0%, #c9d3de 100%);
+      display: flex; align-items: center; justify-content: center;
+      padding: 18px 14px 10px;
+      overflow: hidden;
+    }
+    .card__media svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+    }
+    .card__body { padding: 14px 14px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card__meta { display: flex; flex-wrap: wrap; gap: 6px; }
+    .card__label { margin: 0; font-size: 0.95rem; color: var(--ink); font-weight: 600; }
+    .card__note { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }
+    .card__cue {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--steel);
+      border-top: 1px dashed var(--line);
+      padding-top: 8px;
+    }
+    .refs {
+      margin-top: 36px;
+      padding: 28px 0 8px;
+      border-top: 1px solid var(--line);
+    }
+    .refs h2 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      letter-spacing: 0.03em; text-transform: uppercase;
+    }
+    .refs > p { margin: 0 0 16px; color: var(--ink-soft); max-width: 80ch; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--white); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 720px;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    th {
+      background: #e8edf3;
+      font-family: var(--font-display);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+    }
+    tr:last-child td { border-bottom: 0; }
+    td a { color: var(--brand-dark); text-decoration: underline; word-break: break-word; }
+    .rec-box {
+      margin-top: 28px;
+      padding: 18px 18px 16px;
+      background: var(--rec-bg);
+      border: 1px solid #9ec0e8;
+      border-radius: 6px;
+    }
+    .rec-box h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      font-size: 1.1rem;
+    }
+    .rec-box p { margin: 0 0 8px; color: var(--ink-soft); }
+    .rec-box ul { margin: 0; padding-left: 1.2em; color: var(--ink); }
+    .rec-box li { margin: 4px 0; }
+    footer {
+      margin-top: 40px; padding: 24px 0 40px;
+      border-top: 1px solid var(--line);
+      color: var(--steel); font-size: 0.9rem;
+    }
+    footer a { color: var(--brand-dark); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="index.html">IKS<span>CRANE</span> · схемы</a>
+      <nav class="nav" aria-label="Разделы">
+        <a href="#topkit">Оголовочный</a>
+        <a href="#flat">Безоголовочный</a>
+        <a href="#self">Быстромонтируемый</a>
+        <a href="#refs">Референсы OEM</a>
+        <a href="gallery-crane-types.html">Фото-галерея</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="hero-intro">
+      <h1>Схематики для блока «Выберите кран»</h1>
+      <p>
+        Не lifestyle-фото, а <strong>каталожные силуэты</strong>: боковой elevation, линия OEM-style.
+        Ниже — <strong>оригинальные SVG</strong> (не копии Liebherr / Potain / Zoomlion), по 3 стиля на тип.
+        Референсы OEM — только ссылками в таблице; в репозиторий их графика не скачивалась.
+      </p>
+      <p>
+        База Crane-X: мини-краны в <code>crane-art.js</code> (topkit / flat / selferect) —
+        это кандидат «Вариант 1» для каждой семьи.
+      </p>
+      <div class="legend" aria-label="Легенда">
+        <span class="pill pill--id">В1…В3</span>
+        <span class="pill pill--rec">рекомендуем на карточки</span>
+        <span class="pill pill--ok">читается тип</span>
+        <span class="pill pill--warn">OEM © — только ссылка</span>
+      </div>
+      <div class="callout">
+        <strong>Copyright:</strong> чертежи и фото OEM защищены авторским правом — для продакшена заказывайте свои SVG / лицензию; в демо — оригинальные схемы + внешние референсы.
+      </div>
+    </div>
+
+    <!-- Оголовочный -->
+    <section class="type-block" id="topkit">
+      <div class="type-head">
+        <h2>Оголовочный (topkit / high-top)</h2>
+        <p>
+          Визуальные маркеры: оголовок (A-frame / cathead) над поворотной платформой + оттяжки (pendants) к стреле и контрстреле.
+          Референсы: Liebherr EC-H, Potain MC / MD hammerhead.
+        </p>
+      </div>
+      <div class="grid">
+        <article class="card card--rec">
+          <div class="card__media" aria-hidden="true">
+            <!-- V1: refined crane-art topkit -->
+            <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Оголовочный схема вариант 1">
+              <line x1="16" y1="138" x2="304" y2="138" stroke="#15202b" stroke-width="2"/>
+              <rect x="138" y="56" width="22" height="76" fill="#e8ecf0" stroke="#15202b" stroke-width="1.8"/>
+              <line x1="138" y1="78" x2="160" y2="78" stroke="#15202b" stroke-width="1"/>
+              <line x1="138" y1="100" x2="160" y2="100" stroke="#15202b" stroke-width="1"/>
+              <path d="M149 14 L132 56 L166 56 Z" fill="#e8ecf0" stroke="#15202b" stroke-width="1.8"/>
+              <line x1="149" y1="14" x2="298" y2="48" stroke="#15202b" stroke-width="1.4"/>
+              <line x1="149" y1="14" x2="42" y2="48" stroke="#15202b" stroke-width="1.4"/>
+              <path d="M36 48 H148 H300 L296 64 H40 Z" fill="#f0a04b" stroke="#15202b" stroke-width="1.8"/>
+              <rect x="48" y="64" width="10" height="18" fill="#e8ecf0" stroke="#15202b" stroke-width="1"/>
+              <rect x="188" y="40" width="14" height="8" fill="#15202b"/>
+              <line x1="195" y1="48" x2="195" y2="92" stroke="#15202b" stroke-width="1.5"/>
+              <path d="M189 92 h12 l-6 10 z" fill="#e57a00"/>
+              <rect x="128" y="128" width="42" height="10" fill="#15202b"/>
+            </svg>
+          </div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">В1</span>
+              <span class="pill pill--rec">рекомендуем</span>
+              <span class="pill pill--ok">читается тип</span>
+            </div>
+            <p class="card__label">Мини-схема Crane-X (уточнённый topkit)</p>
+            <p class="card__note">Прямой наследник SVG из <code>crane-art.js</code> → MAP.topkit. Чистый icon для карточек секции.</p>
+            <p class="card__cue">Маркеры: треугольник-оголовок + две оттяжки + горизонтальная стрела.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media" aria-hidden="true">
+            <!-- V2: catalog elevation — lattice mast, taller cathead -->
+            <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Оголовочный схема вариант 2">
+              <line x1="12" y1="140" x2="308" y2="140" stroke="#5b6b7c" stroke-width="1.2"/>
+              <!-- base -->
+              <rect x="132" y="132" width="40" height="8" fill="#15202b"/>
+              <!-- lattice mast -->
+              <rect x="142" y="52" width="20" height="80" fill="none" stroke="#15202b" stroke-width="1.6"/>
+              <line x1="142" y1="68" x2="162" y2="84" stroke="#15202b" stroke-width="1"/>
+              <line x1="162" y1="68" x2="142" y2="84" stroke="#15202b" stroke-width="1"/>
+              <line x1="142" y1="92" x2="162" y2="108" stroke="#15202b" stroke-width="1"/>
+              <line x1="162" y1="92" x2="142" y2="108" stroke="#15202b" stroke-width="1"/>
+              <line x1="142" y1="116" x2="162" y2="132" stroke="#15202b" stroke-width="1"/>
+              <!-- tall A-frame cathead -->
+              <path d="M152 6 L136 52 L168 52 Z" fill="#e8ecf0" stroke="#15202b" stroke-width="1.8"/>
+              <line x1="152" y1="18" x2="152" y2="48" stroke="#15202b" stroke-width="1"/>
+              <!-- pendants -->
+              <line x1="152" y1="6" x2="302" y2="44" stroke="#15202b" stroke-width="1.2"/>
+              <line x1="152" y1="6" x2="152" y2="6" stroke="#15202b"/>
+              <line x1="152" y1="6" x2="28" y2="44" stroke="#15202b" stroke-width="1.2"/>
+              <line x1="152" y1="14" x2="250" y2="46" stroke="#15202b" stroke-width="0.9" stroke-dasharray="3 2"/>
+              <!-- jib + counter -->
+              <path d="M24 44 H152 H304 L300 56 H28 Z" fill="#f0a04b" stroke="#15202b" stroke-width="1.6"/>
+              <rect x="34" y="56" width="18" height="14" fill="#e8ecf0" stroke="#15202b" stroke-width="1"/>
+              <rect x="40" y="56" width="6" height="14" fill="none" stroke="#15202b" stroke-width="0.7"/>
+              <!-- cabin -->
+              <rect x="168" y="44" width="16" height="12" fill="#e8ecf0" stroke="#15202b" stroke-width="1"/>
+              <line x1="220" y1="44" x2="220" y2="88" stroke="#15202b" stroke-width="1.2"/>
+              <circle cx="220" cy="92" r="3.5" fill="#e57a00" stroke="#15202b" stroke-width="1"/>
+              <text x="230" y="30" font-size="9" fill="#5b6b7c" font-family="Source Sans 3, sans-serif">elevation</text>
+            </svg>
+          </div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">В2</span>
+              <span class="pill pill--ok">читается тип</span>
+            </div>
+            <p class="card__label">Каталожный elevation (решётчатая башня)</p>
+            <p class="card__note">Стиль technical data: решётка мачты, высокий A-frame, пунктирная оттяжка. Вдохновлено datasheet Liebherr EC-H / Potain MC — рисунок свой.</p>
+            <p class="card__cue">Маркеры: высокий cathead, lattice, cabin на стреле.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media" aria-hidden="true">
+            <!-- V3: bold card silhouette -->
+            <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Оголовочный схема вариант 3">
+              <rect x="0" y="0" width="320" height="150" fill="#1a2430"/>
+              <line x1="20" y1="132" x2="300" y2="132" stroke="#3a4654" stroke-width="2"/>
+              <rect x="140" y="58" width="24" height="74" fill="#2a3644"/>
+              <path d="M152 18 L132 58 L172 58 Z" fill="#e86a12"/>
+              <line x1="152" y1="18" x2="290" y2="52" stroke="#f0a04b" stroke-width="2.5"/>
+              <line x1="152" y1="18" x2="48" y2="52" stroke="#f0a04b" stroke-width="2.5"/>
+              <path d="M42 52 H152 H296 L292 66 H46 Z" fill="#f0a04b"/>
+              <rect x="54" y="66" width="12" height="16" fill="#e8ecf0"/>
+              <line x1="210" y1="52" x2="210" y2="100" stroke="#e8ecf0" stroke-width="2"/>
+              <path d="M204 100 h12 l-6 10 z" fill="#e86a12"/>
+            </svg>
+          </div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">В3</span>
+              <span class="pill pill--ok">читается тип</span>
+            </div>
+            <p class="card__label">Жирный силуэт на тёмном фоне</p>
+            <p class="card__note">Максимальный contrast для мобильных карточек; оголовок — брендовый оранжевый «маяк».</p>
+            <p class="card__cue">Маркеры: оранжевый A-frame + толстые оттяжки на dark card.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Безоголовочный -->
+    <section class="type-block" id="flat">
+      <div class="type-head">
+        <h2>Безоголовочный (flat-top / topless)</h2>
+        <p>
+          Нет оголовка над стрелой: компактная поворотная «голова», стрела и контрстрела в одной плоскости.
+          Референсы: Liebherr EC-B, Potain MDT / MCT, Zoomlion flat-top / TC.
+        </p>
+      </div>
+      <div class="grid">
+        <article class="card card--rec">
+          <div class="card__media" aria-hidden="true">
+            <!-- V1: crane-art flat refined -->
+            <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Безоголовочный схема вариант 1">
+              <line x1="16" y1="138" x2="304" y2="138" stroke="#15202b" stroke-width="2"/>
+              <rect x="138" y="56" width="22" height="76" fill="#e8ecf0" stroke="#15202b" stroke-width="1.8"/>
+              <line x1="138" y1="78" x2="160" y2="78" stroke="#15202b" stroke-width="1"/>
+              <line x1="138" y1="100" x2="160" y2="100" stroke="#15202b" stroke-width="1"/>
+              <rect x="130" y="44" width="38" height="14" fill="#e8ecf0" stroke="#15202b" stroke-width="1.6"/>
+              <path d="M22 48 H149 H302 L298 64 H26 Z" fill="#f0a04b" stroke="#15202b" stroke-width="1.8"/>
+              <text x="200" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="#15202b" font-family="Oswald, sans-serif">1 2 3 4 5</text>
+              <rect x="40" y="64" width="10" height="18" fill="#e8ecf0" stroke="#15202b" stroke-width="1"/>
+              <rect x="54" y="64" width="10" height="18" fill="#e8ecf0" stroke="#15202b" stroke-width="1"/>
+              <rect x="196" y="40" width="14" height="8" fill="#15202b"/>
+              <line x1="203" y1="48" x2="203" y2="92" stroke="#15202b" stroke-width="1.5"/>
+              <path d="M197 92 h12 l-6 10 z" fill="#e57a00"/>
+              <rect x="128" y="128" width="42" height="10" fill="#15202b"/>
+            </svg>
+          </div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">В1</span>
+              <span class="pill pill--rec">рекомендуем</span>
+              <span class="pill pill--ok">читается тип</span>
+            </div>
+            <p class="card__label">Мини-схема Crane-X (flat из crane-art)</p>
+            <p class="card__note">MAP.flat: плоская голова + нумерация секций стрелы — сразу «каталог», без оголовка.</p>
+            <p class="card__cue">Маркеры: flat head, нет A-frame, секции 1–5.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media" aria-hidden="true">
+            <!-- V2: compact head EC-B / MDT style -->
+            <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Безоголовочный схема вариант 2">
+              <line x1="12" y1="140" x2="308" y2="140" stroke="#5b6b7c" stroke-width="1.2"/>
+              <rect x="132" y="132" width="40" height="8" fill="#15202b"/>
+              <rect x="144" y="58" width="18" height="74" fill="none" stroke="#15202b" stroke-width="1.6"/>
+              <line x1="144" y1="74" x2="162" y2="90" stroke="#15202b" stroke-width="0.9"/>
+              <line x1="162" y1="74" x2="144" y2="90" stroke="#15202b" stroke-width="0.9"/>
+              <line x1="144" y1="98" x2="162" y2="114" stroke="#15202b" stroke-width="0.9"/>
+              <line x1="162" y1="98" x2="144" y2="114" stroke="#15202b" stroke-width="0.9"/>
+              <!-- compact slewing head -->
+              <rect x="128" y="40" width="50" height="20" rx="1" fill="#e8ecf0" stroke="#15202b" stroke-width="1.8"/>
+              <rect x="168" y="44" width="14" height="12" fill="#15202b"/>
+              <!-- continuous flat jib -->
+              <path d="M18 46 H153 H310 L306 58 H22 Z" fill="#f0a04b" stroke="#15202b" stroke-width="1.6"/>
+              <!-- no cathead above -->
+              <rect x="36" y="58" width="22" height="12" fill="#e8ecf0" stroke="#15202b" stroke-width="1"/>
+              <rect x="42" y="58" width="5" height="12" fill="none" stroke="#15202b" stroke-width="0.7"/>
+              <rect x="50" y="58" width="5" height="12" fill="none" stroke="#15202b" stroke-width="0.7"/>
+              <line x1="230" y1="46" x2="230" y2="96" stroke="#15202b" stroke-width="1.2"/>
+              <circle cx="230" cy="100" r="3.5" fill="#e57a00" stroke="#15202b" stroke-width="1"/>
+              <text x="20" y="28" font-size="9" fill="#5b6b7c" font-family="Source Sans 3, sans-serif">compact head · no cathead</text>
+            </svg>
+          </div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">В2</span>
+              <span class="pill pill--ok">читается тип</span>
+            </div>
+            <p class="card__label">Compact head (стиль EC-B / MDT)</p>
+            <p class="card__note">Акцент на низкой поворотной голове без пирамиды — как в брошюрах flat-top. Хорош, если рядом topkit и нужно мгновенное отличие.</p>
+            <p class="card__cue">Маркеры: низкий box-head, непрерывная стрела, контргрузы.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media" aria-hidden="true">
+            <!-- V3: load-chart style with radius callouts -->
+            <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Безоголовочный схема вариант 3">
+              <line x1="16" y1="138" x2="304" y2="138" stroke="#15202b" stroke-width="1.5"/>
+              <rect x="96" y="50" width="16" height="88" fill="#e8ecf0" stroke="#15202b" stroke-width="1.5"/>
+              <rect x="88" y="40" width="32" height="12" fill="#e8ecf0" stroke="#15202b" stroke-width="1.5"/>
+              <path d="M20 42 H104 H300 L296 52 H24 Z" fill="#f0a04b" stroke="#15202b" stroke-width="1.5"/>
+              <rect x="32" y="52" width="14" height="10" fill="#e8ecf0" stroke="#15202b" stroke-width="1"/>
+              <!-- radius ticks -->
+              <line x1="104" y1="52" x2="104" y2="70" stroke="#5b6b7c" stroke-width="1"/>
+              <line x1="160" y1="52" x2="160" y2="70" stroke="#5b6b7c" stroke-width="1"/>
+              <line x1="220" y1="52" x2="220" y2="70" stroke="#5b6b7c" stroke-width="1"/>
+              <line x1="280" y1="52" x2="280" y2="70" stroke="#5b6b7c" stroke-width="1"/>
+              <text x="104" y="82" text-anchor="middle" font-size="8" fill="#5b6b7c" font-family="ui-monospace, monospace">0</text>
+              <text x="160" y="82" text-anchor="middle" font-size="8" fill="#5b6b7c" font-family="ui-monospace, monospace">30м</text>
+              <text x="220" y="82" text-anchor="middle" font-size="8" fill="#5b6b7c" font-family="ui-monospace, monospace">45м</text>
+              <text x="280" y="82" text-anchor="middle" font-size="8" fill="#5b6b7c" font-family="ui-monospace, monospace">60м</text>
+              <line x1="190" y1="42" x2="190" y2="100" stroke="#15202b" stroke-width="1.2"/>
+              <path d="M184 100 h12 l-6 8 z" fill="#e57a00"/>
+              <text x="200" y="28" font-size="9" fill="#5b6b7c" font-family="Source Sans 3, sans-serif">load / radius</text>
+            </svg>
+          </div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">В3</span>
+              <span class="pill pill--ok">читается тип</span>
+            </div>
+            <p class="card__label">Силуэт + шкала вылета (load-chart)</p>
+            <p class="card__note">Связка с заголовком «под нагрузку и вылет»: метки радиуса на стреле. Ближе к datasheet, чем к иконке.</p>
+            <p class="card__cue">Маркеры: flat head + подписи 30/45/60 м.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Быстромонтируемый -->
+    <section class="type-block" id="self">
+      <div class="type-head">
+        <h2>Быстромонтируемый (self-erecting)</h2>
+        <p>
+          Низкая / телескопическая башня, колёсная или опорная база, часто аутригеры; стрела может быть с лёгким оголовком.
+          Референсы: Liebherr K, Potain Igo / Hup / Igo T.
+        </p>
+      </div>
+      <div class="grid">
+        <article class="card card--rec">
+          <div class="card__media" aria-hidden="true">
+            <!-- V1: crane-art selferect refined -->
+            <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Быстромонтируемый схема вариант 1">
+              <line x1="16" y1="138" x2="304" y2="138" stroke="#15202b" stroke-width="2"/>
+              <rect x="142" y="64" width="18" height="56" fill="#e8ecf0" stroke="#15202b" stroke-width="1.8"/>
+              <path d="M151 28 L136 64 L166 64 Z" fill="#e8ecf0" stroke="#15202b" stroke-width="1.8"/>
+              <line x1="151" y1="28" x2="290" y2="56" stroke="#15202b" stroke-width="1.4"/>
+              <path d="M48 56 H150 H292 L288 68 H52 Z" fill="#f0a04b" stroke="#15202b" stroke-width="1.8"/>
+              <circle cx="138" cy="128" r="8" fill="#e8ecf0" stroke="#15202b" stroke-width="1.5"/>
+              <circle cx="168" cy="128" r="8" fill="#e8ecf0" stroke="#15202b" stroke-width="1.5"/>
+              <circle cx="138" cy="128" r="2.5" fill="#15202b"/>
+              <circle cx="168" cy="128" r="2.5" fill="#15202b"/>
+            </svg>
+          </div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">В1</span>
+              <span class="pill pill--rec">рекомендуем</span>
+              <span class="pill pill--ok">читается тип</span>
+            </div>
+            <p class="card__label">Мини-схема Crane-X (selferect + колёса)</p>
+            <p class="card__note">MAP.selferect: короткая башня + колёсная база — мгновенно «мобильный / быстромонтируемый».</p>
+            <p class="card__cue">Маркеры: колёса, низкая мачта, лёгкий оголовок.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media" aria-hidden="true">
+            <!-- V2: outriggers K-series style -->
+            <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Быстромонтируемый схема вариант 2">
+              <line x1="12" y1="140" x2="308" y2="140" stroke="#5b6b7c" stroke-width="1.2"/>
+              <!-- outriggers -->
+              <line x1="100" y1="132" x2="70" y2="140" stroke="#15202b" stroke-width="2"/>
+              <line x1="204" y1="132" x2="234" y2="140" stroke="#15202b" stroke-width="2"/>
+              <rect x="64" y="136" width="14" height="4" fill="#15202b"/>
+              <rect x="226" y="136" width="14" height="4" fill="#15202b"/>
+              <rect x="118" y="124" width="68" height="12" fill="#15202b"/>
+              <!-- telescopic tower hint -->
+              <rect x="142" y="70" width="20" height="54" fill="#e8ecf0" stroke="#15202b" stroke-width="1.6"/>
+              <rect x="146" y="58" width="12" height="14" fill="#e8ecf0" stroke="#15202b" stroke-width="1.3"/>
+              <path d="M152 22 L138 58 L166 58 Z" fill="#e8ecf0" stroke="#15202b" stroke-width="1.6"/>
+              <line x1="152" y1="22" x2="288" y2="50" stroke="#15202b" stroke-width="1.2"/>
+              <path d="M70 50 H152 H290 L286 62 H74 Z" fill="#f0a04b" stroke="#15202b" stroke-width="1.6"/>
+              <rect x="82" y="62" width="16" height="12" fill="#e8ecf0" stroke="#15202b" stroke-width="1"/>
+              <line x1="210" y1="50" x2="210" y2="100" stroke="#15202b" stroke-width="1.2"/>
+              <circle cx="210" cy="104" r="3.5" fill="#e57a00" stroke="#15202b" stroke-width="1"/>
+              <text x="18" y="28" font-size="9" fill="#5b6b7c" font-family="Source Sans 3, sans-serif">outriggers · telescopic</text>
+            </svg>
+          </div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">В2</span>
+              <span class="pill pill--ok">читается тип</span>
+            </div>
+            <p class="card__label">База с аутригерами + телескоп (K / Igo)</p>
+            <p class="card__note">Ближе к datasheet Liebherr K / Potain Hup: опоры по углам, укороченная мачта. Сильнее отличает от стационарного башенного.</p>
+            <p class="card__cue">Маркеры: outriggers, telescopic tower, compact chassis.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media" aria-hidden="true">
+            <!-- V3: foldable / inclined jib hint -->
+            <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Быстромонтируемый схема вариант 3">
+              <rect x="0" y="0" width="320" height="150" fill="#1a2430"/>
+              <line x1="20" y1="132" x2="300" y2="132" stroke="#3a4654" stroke-width="2"/>
+              <!-- chassis + wheels -->
+              <rect x="120" y="118" width="70" height="10" fill="#2a3644"/>
+              <circle cx="132" cy="128" r="7" fill="#e8ecf0"/>
+              <circle cx="178" cy="128" r="7" fill="#e8ecf0"/>
+              <rect x="146" y="70" width="16" height="48" fill="#2a3644"/>
+              <path d="M154 36 L142 70 L166 70 Z" fill="#e86a12"/>
+              <!-- jib at slight angle (foldable character) -->
+              <path d="M60 58 L154 48 L290 72 L286 84 L154 60 L64 70 Z" fill="#f0a04b"/>
+              <line x1="154" y1="36" x2="280" y2="74" stroke="#f0a04b" stroke-width="2"/>
+              <line x1="220" y1="64" x2="220" y2="108" stroke="#e8ecf0" stroke-width="2"/>
+              <path d="M214 108 h12 l-6 10 z" fill="#e86a12"/>
+            </svg>
+          </div>
+          <div class="card__body">
+            <div class="card__meta">
+              <span class="pill pill--id">В3</span>
+              <span class="pill pill--ok">читается тип</span>
+            </div>
+            <p class="card__label">Складная стрела · dark card</p>
+            <p class="card__note">Лёгкий наклон стрелы намекает на foldable / self-erecting геометрию (Igo / Hup). Парный стиль к topkit-В3.</p>
+            <p class="card__cue">Маркеры: колёса, наклон стрелы, оранжевый оголовок.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="rec-box" id="recommend">
+      <h3>Рекомендация для карточек демо</h3>
+      <p>Для секции «Выберите кран под нагрузку и вылет» взять единый набор <strong>Вариант 1</strong> по всем трём типам:</p>
+      <ul>
+        <li><strong>Оголовочный → В1</strong> (уточнённый topkit из crane-art)</li>
+        <li><strong>Безоголовочный → В1</strong> (flat из crane-art с секциями стрелы)</li>
+        <li><strong>Быстромонтируемый → В1</strong> (selferect + колёса)</li>
+      </ul>
+      <p style="margin-top:10px">
+        Почему: один визуальный язык, уже в коде сайта, мгновенно различаются типы, без риска OEM copyright.
+        В2 — если нужен «технический» вид ближе к datasheet; В3 — если карточки тёмные / hero-adjacent.
+      </p>
+    </div>
+
+    <section class="refs" id="refs">
+      <h2>Референсы OEM (только ссылки)</h2>
+      <p>
+        Схематические elevation / datasheet у производителей. Смотреть для брифа дизайнеру; в демо и прод — не копировать пиксель-в-пиксель.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Тип</th>
+              <th>Вариант 1</th>
+              <th>Вариант 2</th>
+              <th>Вариант 3</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Оголовочный</strong><br/><span style="color:var(--steel);font-size:0.82rem">cathead + pendants</span></td>
+              <td>
+                Crane-X SVG (crane-art topkit)<br/>
+                Реф: <a href="https://www.liebherr.com/en-gb/tower-cranes/products/top-slewing-cranes/high-top-ec-h-4214534" target="_blank" rel="noopener">Liebherr EC-H</a>
+              </td>
+              <td>
+                Catalog elevation<br/>
+                Реф: <a href="https://public.morrow.com/wp-content/uploads/2021/04/630-EC-H-20.pdf" target="_blank" rel="noopener">EC-H datasheet PDF</a><br/>
+                <a href="https://www.liebherr.com/shared/media/construction-machinery/tower-cranes/brochures/tower-cranes/tower-cranes-ln-303-en.pdf" target="_blank" rel="noopener">Tower cranes brochure</a>
+              </td>
+              <td>
+                Bold dark silhouette<br/>
+                Реф силуэта: Potain MC / MD hammerhead в <a href="https://www.manitowoc.com/potain/top-slewing-cranes" target="_blank" rel="noopener">Potain top-slewing</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Безоголовочный</strong><br/><span style="color:var(--steel);font-size:0.82rem">flat head, no cathead</span></td>
+              <td>
+                Crane-X SVG (crane-art flat)<br/>
+                Реф: <a href="https://www.liebherr.com/en-us/tower-cranes/products/top-slewing-cranes/flat-top-ec-b-6571292" target="_blank" rel="noopener">Liebherr EC-B</a>
+              </td>
+              <td>
+                Compact head<br/>
+                Реф: <a href="https://www.manitowoc.com/potain/top-slewing-cranes" target="_blank" rel="noopener">Potain MDT topless</a><br/>
+                <a href="https://www.manitowoc.com/media/14770/download" target="_blank" rel="noopener">MDT CCS brochure</a>
+              </td>
+              <td>
+                Load / radius chart style<br/>
+                Реф: <a href="https://eu.zoomlion.com/wp-content/uploads/2024/12/Tower-Crane-product-manual.pdf" target="_blank" rel="noopener">Zoomlion flat-top manual</a><br/>
+                <a href="https://www.zoomlion-italia.it/media/1_zoomlion_flat-top_tower_cranes_en.pdf" target="_blank" rel="noopener">Zoomlion flat-top EN</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Быстромонтируемый</strong><br/><span style="color:var(--steel);font-size:0.82rem">wheels / outriggers</span></td>
+              <td>
+                Crane-X SVG (selferect + колёса)<br/>
+                Реф: <a href="https://www.liebherr.com/en-int/tower-cranes/products/fast-erecting-cranes/k-cranes-5378410" target="_blank" rel="noopener">Liebherr K</a>
+              </td>
+              <td>
+                Outriggers + telescopic<br/>
+                Реф: <a href="https://www-assets.liebherr.com/media/bu-media/lhbu-lbc/brochures/fast-erecting-cranes/k-cranes/k-series_2025-en.pdf" target="_blank" rel="noopener">K-series 2025 PDF</a><br/>
+                <a href="https://onemcdonough.com/wp-content/uploads/2023/03/Liebherr-125-k-SETC.pdf" target="_blank" rel="noopener">125 K elevation</a>
+              </td>
+              <td>
+                Foldable jib silhouette<br/>
+                Реф: <a href="https://www.manitowoc.com/sites/default/files/media/divers/file/2025-03/2FL_TOWERCRANES_042025.pdf" target="_blank" rel="noopener">Potain Igo / Hup range</a><br/>
+                <a href="https://www.ble.be/fr/downloads-potain/" target="_blank" rel="noopener">Potain datasheets (BLE)</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:14px;font-size:0.88rem;color:var(--warn)">
+        <span class="pill pill--warn">OEM ©</span>
+        Графика Liebherr / Manitowoc-Potain / Zoomlion — не hotlink и не копировать в assets; для брифа достаточно URL + свои SVG.
+      </p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>
+      Демо IKSCRANE · <a href="index.html">на главную</a> ·
+      <a href="gallery-crane-types.html">фото по типам</a> ·
+      схемы оригинальные, не OEM.
+    </p>
+  </footer>
+</body>
+</html>
