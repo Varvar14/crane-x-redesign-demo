@@ -6,6 +6,7 @@
   <title>IKSCRANE — редизайн демо | Аренда и продажа башенных кранов</title>
   <meta name="description" content="Демо редизайна IKSCRANE: splash + hero, аренда и продажа башенных кранов Zoomlion, Liebherr, Potain 4–24 т. КП за 2 часа." />
   <meta name="robots" content="noindex,nofollow" />
+  <link rel="icon" href="assets/img/favicon.jpg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -13,15 +14,18 @@
 </head>
 <body class="splash-pending">
   <div id="splash" class="splash" hidden data-splash>
-    <video
-      class="splash__video"
-      muted
-      playsinline
-      preload="none"
-      poster="assets/img/splash-poster.jpg"
-    >
-      <source src="assets/video/splash-intro.mp4" type="video/mp4" />
-    </video>
+    <img class="splash__mark" src="assets/img/logo.png" alt="" width="72" height="72" />
+    <div class="splash__stage">
+      <video
+        class="splash__video"
+        muted
+        playsinline
+        preload="none"
+        poster="assets/img/splash-poster.jpg"
+      >
+        <source src="assets/video/splash-intro.mp4" type="video/mp4" />
+      </video>
+    </div>
     <div class="splash__ui">
       <button type="button" class="splash__skip" data-splash-skip hidden>Пропустить</button>
       <div class="splash__actions">
@@ -34,10 +38,10 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="logo" href="index.html" aria-label="IKSCRANE — на главную">
-        <img src="assets/img/logo.png" alt="" width="64" height="52" />
+        <img src="assets/img/logo.png" alt="" width="72" height="56" />
         <span class="logo__text">
           <strong>IKSCRANE</strong>
-          <em>башенные краны</em>
+          <em>аренда · сервис · продажа</em>
         </span>
       </a>
       <nav class="header-nav" aria-label="Основное меню">
@@ -66,7 +70,7 @@
     <div class="hero__media">
       <img
         src="assets/img/hero.jpg"
-        alt="Башенный кран IKSCRANE на строительной площадке"
+        alt="Башенный кран на строительной площадке"
         fetchpriority="high"
         width="1600"
         height="900"
@@ -76,7 +80,7 @@
     <div class="hero__content">
       <p class="brand-mark" tabindex="-1">IKSCRANE</p>
       <h1>Башенный кран под ваш объект — КП за 2 часа</h1>
-      <p class="hero__lead">Zoomlion, Liebherr, Potain под ваш вылет и высоту: аренда или продажа с монтажом и сервисом 24/7. Нужна смета — КП за 2 часа в рабочее время.</p>
+      <p class="hero__lead">Zoomlion, Liebherr, Potain под вылет и высоту: аренда или продажа с монтажом и сервисом 24/7. Нужна смета — КП за 2 часа в рабочее время.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="contacts.html">Получить расчёт КП</a>
         <a class="btn btn-ghost" href="#catalog">Каталог — 158 моделей</a>
@@ -96,9 +100,9 @@
   <section class="section" id="capacity">
     <div class="container">
       <div class="section-head reveal">
-        <span class="eyebrow">Подбор за минуту</span>
+        <span class="eyebrow">Быстрый вход</span>
         <h2>С какой грузоподъёмности начнём?</h2>
-        <p>Выберите тоннаж — перейдём к заявке на расчёт под ваш объект.</p>
+        <p>Выберите тоннаж — откроем заявку на расчёт под ваш объект.</p>
       </div>
       <div class="capacity-grid reveal">
         <a class="capacity-link" href="contacts.html?capacity=4">4 т<span>аренда / подбор</span></a>
@@ -123,8 +127,8 @@
       </div>
       <div class="catalog-grid reveal">
         <article class="model-card">
-          <div class="model-card__visual" aria-hidden="true">
-            <svg class="mini-crane" viewBox="0 0 160 72" xmlns="http://www.w3.org/2000/svg"><rect x="48" y="28" width="14" height="36" fill="#e8ecf0" stroke="#15202b" stroke-width="1.2"/><rect x="44" y="22" width="22" height="8" fill="#e8ecf0" stroke="#15202b" stroke-width="1"/><path d="M10 24 H54 H152 L150 32 H12 Z" fill="#f0a04b" stroke="#15202b" stroke-width="1.15"/><rect x="42" y="62" width="26" height="6" fill="#15202b"/><line x1="8" y1="68" x2="154" y2="68" stroke="#15202b" stroke-width="1.2"/></svg>
+          <div class="model-card__visual">
+            <img src="assets/img/model-1.jpg" alt="Башенный кран Zoomlion на площадке" width="640" height="400" loading="lazy" />
             <span class="model-card__visual-label">Безоголовочный</span>
           </div>
           <div class="model-card__top">
@@ -143,8 +147,8 @@
           </div>
         </article>
         <article class="model-card">
-          <div class="model-card__visual" aria-hidden="true">
-            <svg class="mini-crane" viewBox="0 0 160 72" xmlns="http://www.w3.org/2000/svg"><rect x="48" y="28" width="14" height="36" fill="#e8ecf0" stroke="#15202b" stroke-width="1.2"/><rect x="44" y="22" width="22" height="8" fill="#e8ecf0" stroke="#15202b" stroke-width="1"/><path d="M10 24 H54 H152 L150 32 H12 Z" fill="#f0a04b" stroke="#15202b" stroke-width="1.15"/><rect x="42" y="62" width="26" height="6" fill="#15202b"/><line x1="8" y1="68" x2="154" y2="68" stroke="#15202b" stroke-width="1.2"/></svg>
+          <div class="model-card__visual">
+            <img src="assets/img/model-2.jpg" alt="Башенный кран на высотном объекте" width="640" height="400" loading="lazy" />
             <span class="model-card__visual-label">Безоголовочный</span>
           </div>
           <div class="model-card__top">
@@ -163,8 +167,8 @@
           </div>
         </article>
         <article class="model-card">
-          <div class="model-card__visual" aria-hidden="true">
-            <svg class="mini-crane" viewBox="0 0 160 72" xmlns="http://www.w3.org/2000/svg"><rect x="50" y="32" width="12" height="28" fill="#e8ecf0" stroke="#15202b" stroke-width="1.2"/><path d="M56 12 L47 32 L65 32 Z" fill="#e8ecf0" stroke="#15202b" stroke-width="1.1"/><path d="M16 28 H54 H148 L146 34 H18 Z" fill="#f0a04b" stroke="#15202b" stroke-width="1.1"/><circle cx="48" cy="64" r="4" fill="#e8ecf0" stroke="#15202b" stroke-width="0.9"/><circle cx="64" cy="64" r="4" fill="#e8ecf0" stroke="#15202b" stroke-width="0.9"/><line x1="8" y1="68" x2="154" y2="68" stroke="#15202b" stroke-width="1.2"/></svg>
+          <div class="model-card__visual">
+            <img src="assets/img/model-3.jpg" alt="Быстромонтируемый башенный кран" width="640" height="400" loading="lazy" />
             <span class="model-card__visual-label">Быстромонтируемый</span>
           </div>
           <div class="model-card__top">
@@ -183,8 +187,8 @@
           </div>
         </article>
         <article class="model-card">
-          <div class="model-card__visual" aria-hidden="true">
-            <svg class="mini-crane" viewBox="0 0 160 72" xmlns="http://www.w3.org/2000/svg"><rect x="48" y="28" width="14" height="36" fill="#e8ecf0" stroke="#15202b" stroke-width="1.2"/><path d="M55 6 L45 28 L65 28 Z" fill="#e8ecf0" stroke="#15202b" stroke-width="1.1"/><path d="M12 24 H54 H150 L148 32 H14 Z" fill="#f0a04b" stroke="#15202b" stroke-width="1.1"/><rect x="42" y="62" width="26" height="6" fill="#15202b"/><line x1="8" y1="68" x2="154" y2="68" stroke="#15202b" stroke-width="1.2"/></svg>
+          <div class="model-card__visual">
+            <img src="assets/img/model-4.jpg" alt="Оголовочный башенный кран на объекте" width="640" height="400" loading="lazy" />
             <span class="model-card__visual-label">Оголовочный</span>
           </div>
           <div class="model-card__top">
@@ -215,7 +219,7 @@
       <div class="section-head reveal">
         <span class="eyebrow">Как мы работаем</span>
         <h2>От звонка до крана на площадке</h2>
-        <p>Понятный процесс для снабжения и прораба: без лишних кругов и сюрпризов в смете.</p>
+        <p>Понятный маршрут для снабжения и прораба: без лишних кругов и сюрпризов в смете.</p>
       </div>
       <ol class="process reveal">
         <li><h3>Заявка</h3><p>Телефон, форма или короткий подбор по г/п.</p></li>
@@ -230,7 +234,7 @@
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">Склад в Москве</span>
-        <h2>Запчасти, пока кран не стоит без дела</h2>
+        <h2>Запчасти, пока кран не простаивает</h2>
         <p>Подберём деталь по модели и узлу. В демо — путь к заявке; полный каталог — на основном сайте.</p>
       </div>
       <div class="parts-cats reveal">
@@ -257,11 +261,11 @@
           <li>Реквизиты ООО «ПСГ» и договорный пакет — вместе с КП</li>
         </ul>
         <div class="cta-row">
-          <a class="btn btn-primary" href="contacts.html">Запросить КП сейчас</a>
+          <a class="btn btn-primary" href="contacts.html">Запросить КП</a>
         </div>
       </div>
       <div class="split__media reveal">
-        <img src="assets/img/section-crane.jpg" alt="Башенный кран на объекте IKSCRANE" />
+        <img src="assets/img/section-crane.jpg" alt="Башенный кран на объекте" />
       </div>
     </div>
   </section>
@@ -270,7 +274,7 @@
     <div class="container lead-strip">
       <div class="reveal">
         <div class="section-head">
-          <span class="eyebrow">Оффер</span>
+          <span class="eyebrow">Расчёт</span>
           <h2>Нужна смета или кран под график?</h2>
           <p>Оставьте контакты — перезвоним и подготовим КП с подбором модели. Укажите г/п, если уже знаете.</p>
         </div>
@@ -303,7 +307,7 @@
           <textarea id="lead-comment" class="full" name="comment" rows="3" placeholder="Объект / аренда или покупка"></textarea>
         </div>
         <button class="btn btn-primary" type="submit">Получить расчёт</button>
-        <small>Демо-форма: заявка не уходит на сервер. Нажимая кнопку, вы соглашаетесь на обработку персональных данных на боевом сайте.</small>
+        <small>Демо-форма: заявка не уходит на сервер. На боевом сайте — согласие на обработку персональных данных.</small>
       </form>
     </div>
   </section>
@@ -311,8 +315,8 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <img src="assets/img/logo.png" alt="IKSCRANE" />
-        <p>IKSCRANE — аренда, продажа и сервис башенных кранов. Это публичное демо редизайна (splash + hero).</p>
+        <img src="assets/img/logo.png" alt="IKSCRANE — аренда, сервис, продажа" />
+        <p>IKSCRANE — аренда, продажа и сервис башенных кранов. Публичное демо редизайна (splash + hero).</p>
         <p><strong>ООО «ПСГ»</strong> · бренд IKSCRANE</p>
       </div>
       <div>
