@@ -19,6 +19,10 @@
   --max: 1180px;
   --header-h: 72px;
   --splash-z: 100;
+  /* Shared page atmosphere — splash overlay must match body */
+  --site-bg:
+    radial-gradient(1100px 480px at 8% -8%, rgba(232, 106, 18, 0.07), transparent 55%),
+    linear-gradient(180deg, #eceff2 0%, var(--paper) 42%, #e4e9ee 100%);
 }
 
 *,
@@ -35,9 +39,7 @@ body {
   margin: 0;
   font-family: var(--font-body);
   color: var(--ink);
-  background:
-    radial-gradient(1100px 480px at 8% -8%, rgba(232, 106, 18, 0.07), transparent 55%),
-    linear-gradient(180deg, #eceff2 0%, var(--paper) 42%, #e4e9ee 100%);
+  background: var(--site-bg);
   line-height: 1.55;
   font-size: 17px;
 }
@@ -1867,14 +1869,14 @@ a.parts-tag {
   }
 
   .splash__stage {
-    width: min(78vw, calc(52vh * 16 / 9), 560px);
-    max-width: 78vw;
-    max-height: 52vh;
+    width: min(30vw, calc(30vh * 9 / 16));
+    max-width: 30vw;
+    max-height: 30vh;
   }
 
   .splash__video {
-    max-width: 78vw;
-    max-height: 52vh;
+    max-width: 30vw;
+    max-height: 30vh;
   }
 
   .phone {
@@ -1920,10 +1922,8 @@ a.parts-tag {
   position: fixed;
   inset: 0;
   z-index: var(--splash-z);
-  /* Same atmosphere as site body — not pure black */
-  background:
-    radial-gradient(1100px 480px at 8% -8%, rgba(232, 106, 18, 0.07), transparent 55%),
-    linear-gradient(180deg, #eceff2 0%, var(--paper) 42%, #e4e9ee 100%);
+  /* Identical to body — continuous paper/steel atmosphere, no black box */
+  background: var(--site-bg);
   display: grid;
   place-items: center;
   opacity: 1;
@@ -1939,28 +1939,33 @@ a.parts-tag {
   pointer-events: none;
 }
 
-/* Centered stage ≈ 60% viewport (2× previous 30%) */
+/*
+  Video is 1080×1920 (9:16). Stage must match that aspect —
+  a 16:9 box + overflow:hidden was cropping the frame nearly in half.
+  Cap ≈ 30% viewport; object-fit:contain keeps the full frame visible.
+*/
 .splash__stage {
   position: relative;
   z-index: 1;
-  width: min(60vw, calc(60vh * 16 / 9), 840px);
-  max-width: 60vw;
-  max-height: 60vh;
-  aspect-ratio: 16 / 9;
+  width: min(30vw, calc(30vh * 9 / 16));
+  max-width: 30vw;
+  max-height: 30vh;
+  aspect-ratio: 9 / 16;
   display: grid;
   place-items: center;
-  box-shadow: 0 0 0 1px rgba(20, 28, 36, 0.12), 0 18px 48px rgba(20, 28, 36, 0.18);
-  border-radius: var(--radius);
-  overflow: hidden;
+  border-radius: 0;
+  overflow: visible;
   background: transparent;
+  box-shadow: none;
 }
 
 .splash__video {
   width: 100%;
   height: 100%;
-  max-width: 60vw;
-  max-height: 60vh;
+  max-width: 30vw;
+  max-height: 30vh;
   object-fit: contain;
+  object-position: center;
   display: block;
   background: transparent;
 }
