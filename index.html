@@ -14,6 +14,26 @@
 </head>
 <body class="splash-pending">
   <div id="splash" class="splash" hidden data-splash>
+    <!-- Decorative laser extension: viewport TL → stage TL (matches in-video orange/white beam) -->
+    <svg class="splash__laser" data-splash-laser aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="splashLaserGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="200" y2="120">
+          <stop offset="0%" stop-color="#ffb020" stop-opacity="0" />
+          <stop offset="18%" stop-color="#ffc84a" stop-opacity="0.85" />
+          <stop offset="72%" stop-color="#ffe9a8" stop-opacity="1" />
+          <stop offset="100%" stop-color="#fff8e8" stop-opacity="1" />
+        </linearGradient>
+        <filter id="splashLaserGlow" x="-80%" y="-80%" width="260%" height="260%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="2.4" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+      <line class="splash__laser-glow" x1="0" y1="0" x2="0" y2="0" />
+      <line class="splash__laser-core" x1="0" y1="0" x2="0" y2="0" />
+    </svg>
     <div class="splash__stage">
       <video
         class="splash__video"

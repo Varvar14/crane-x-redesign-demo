@@ -1869,14 +1869,14 @@ a.parts-tag {
   }
 
   .splash__stage {
-    width: min(100vw, calc(100vh * 9 / 16));
-    max-width: 100vw;
-    max-height: 100vh;
+    width: min(90vw, calc(90vh * 9 / 16));
+    max-width: 90vw;
+    max-height: 90vh;
   }
 
   .splash__video {
-    max-width: none;
-    max-height: none;
+    max-width: 90vw;
+    max-height: 90vh;
   }
 
   .phone {
@@ -1924,7 +1924,8 @@ a.parts-tag {
   z-index: var(--splash-z);
   /* Match splash video black so frame blends with overlay (no site-bg) */
   background: #000;
-  display: block;
+  display: grid;
+  place-items: center;
   opacity: 1;
   transition: opacity 320ms ease;
 }
@@ -1939,37 +1940,72 @@ a.parts-tag {
 }
 
 /*
-  Video is 1080×1920 (9:16). Laser originates at the video's top-left,
-  so the stage snaps to the viewport top-left (not centered) — laser
-  reads as coming from the page corner. object-fit:contain keeps the
-  full brand mark; black splash backdrop fills the rest of the screen.
+  Video is 1080×1920 (9:16). Stage is centered (~90% viewport).
+  In-video laser enters at the frame's top-left — extended outside the
+  stage with .splash__laser (viewport corner → stage corner).
+  object-fit:contain keeps the full brand mark; black fills the rest.
 */
 .splash__stage {
-  position: absolute;
-  top: 0;
-  left: 0;
+  position: relative;
   z-index: 1;
-  width: min(100vw, calc(100vh * 9 / 16));
-  max-width: 100vw;
-  max-height: 100vh;
+  width: min(90vw, calc(90vh * 9 / 16));
+  max-width: 90vw;
+  max-height: 90vh;
   aspect-ratio: 9 / 16;
-  display: block;
+  display: grid;
+  place-items: center;
   border-radius: 0;
   overflow: visible;
   background: transparent;
   box-shadow: none;
-  transform-origin: top left;
 }
 
 .splash__video {
   width: 100%;
   height: 100%;
-  max-width: none;
-  max-height: none;
+  max-width: 90vw;
+  max-height: 90vh;
   object-fit: contain;
-  object-position: top left;
+  object-position: center;
   display: block;
   background: transparent;
+}
+
+/* Laser extension: page TL → centered stage TL (orange/white hot, sampled from MP4) */
+.splash__laser {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: visible;
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.splash.is-open .splash__laser {
+  opacity: 1;
+}
+
+.splash.is-leaving .splash__laser,
+.splash__laser.is-short {
+  opacity: 0;
+}
+
+.splash__laser-glow {
+  stroke: #ffb020;
+  stroke-width: 7;
+  stroke-linecap: round;
+  opacity: 0.45;
+  filter: url(#splashLaserGlow);
+}
+
+.splash__laser-core {
+  stroke: url(#splashLaserGrad);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  filter: url(#splashLaserGlow);
 }
 
 .splash__ui {
@@ -2166,5 +2202,9 @@ body.splash-lock {
 
   .splash {
     transition: none;
+  }
+
+  .splash__laser {
+    display: none !important;
   }
 }
