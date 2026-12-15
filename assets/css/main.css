@@ -1941,13 +1941,11 @@ a.parts-tag {
 
 /*
   Video is 1080×1920 (9:16). Stage is centered (~90% viewport).
-  In-video laser enters at the frame's top-left — extended outside the
-  stage with .splash__laser (viewport corner → stage corner).
   object-fit:contain keeps the full brand mark; black fills the rest.
 */
 .splash__stage {
   position: relative;
-  z-index: 2;
+  z-index: 1;
   width: min(90vw, calc(90vh * 9 / 16));
   max-width: 90vw;
   max-height: 90vh;
@@ -1955,7 +1953,7 @@ a.parts-tag {
   display: grid;
   place-items: center;
   border-radius: 0;
-  overflow: visible;
+  overflow: hidden;
   background: transparent;
   box-shadow: none;
 }
@@ -1969,43 +1967,6 @@ a.parts-tag {
   object-position: center;
   display: block;
   background: transparent;
-}
-
-/* Laser extension: page TL → centered stage TL (orange/white hot, sampled from MP4) */
-.splash__laser {
-  position: absolute !important;
-  inset: 0;
-  width: 100% !important;
-  height: 100% !important;
-  z-index: 1;
-  pointer-events: none;
-  overflow: visible;
-  opacity: 0;
-  transition: opacity 280ms ease;
-}
-
-.splash.is-open .splash__laser {
-  opacity: 1;
-}
-
-.splash.is-leaving .splash__laser,
-.splash__laser.is-short {
-  opacity: 0;
-}
-
-.splash__laser-glow {
-  stroke: #ffb020;
-  stroke-width: 8;
-  stroke-linecap: round;
-  opacity: 0.55;
-  filter: url(#splashLaserGlow);
-}
-
-.splash__laser-core {
-  stroke: #fff6d0;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  filter: url(#splashLaserGlow);
 }
 
 .splash__ui {
@@ -2202,9 +2163,5 @@ body.splash-lock {
 
   .splash {
     transition: none;
-  }
-
-  .splash__laser {
-    display: none !important;
   }
 }

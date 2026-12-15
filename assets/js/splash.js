@@ -1,27 +1,17 @@
 /**
  * IKSCRANE splash intro — DEMO mode: show on every load.
  * Skip, Esc, overlay KP; hard-cap 4s; prefers-reduced-motion.
- * Laser overlay: viewport corner → centered stage TL (extends in-video beam).
  */
 (function () {
   const HARD_CAP_MS = 4000;
   const SKIP_VISIBLE_MS = 400;
   const BG_CLICK_MS = 800;
   const FADE_MS = 320;
-  const LASER_MIN_PX = 28;
 
   const root = document.querySelector("[data-splash]");
   if (!root) return;
 
   const video = root.querySelector(".splash__video");
-  const stage = root.querySelector(".splash__stage");
-  const laserSvg = root.querySelector("[data-splash-laser]");
-  const laserLines = laserSvg
-    ? Array.from(laserSvg.querySelectorAll("line"))
-    : [];
-  const laserGrad = laserSvg
-    ? laserSvg.querySelector("#splashLaserGrad")
-    : null;
   const skipBtn = root.querySelector("[data-splash-skip]");
   const kpLink = root.querySelector("[data-splash-kp]");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -29,41 +19,6 @@
   let closed = false;
   let openedAt = Date.now();
   let hardCapTimer = null;
-
-  function updateLaser() {
-    if (!laserSvg || !stage || reduceMotion || closed) return;
-
-    const rootRect = root.getBoundingClientRect();
-    const stageRect = stage.getBoundingClientRect();
-
-    // Start slightly outside the viewport so the beam reads as «из-за кадра»
-    const x1 = -12;
-    const y1 = -12;
-    const x2 = Math.max(0, stageRect.left - rootRect.left);
-    const y2 = Math.max(0, stageRect.top - rootRect.top);
-    const len = Math.hypot(x2 - x1, y2 - y1);
-
-    if (len < LASER_MIN_PX) {
-      laserSvg.classList.add("is-short");
-      return;
-    }
-
-    laserSvg.classList.remove("is-short");
-
-    laserLines.forEach((line) => {
-      line.setAttribute("x1", String(x1));
-      line.setAttribute("y1", String(y1));
-      line.setAttribute("x2", String(x2));
-      line.setAttribute("y2", String(y2));
-    });
-
-    if (laserGrad) {
-      laserGrad.setAttribute("x1", String(x1));
-      laserGrad.setAttribute("y1", String(y1));
-      laserGrad.setAttribute("x2", String(x2));
-      laserGrad.setAttribute("y2", String(y2));
-    }
-  }
 
   function focusAfterClose() {
     const target =
@@ -85,7 +40,6 @@
         video.pause();
       } catch (_) {}
     }
-    if (laserSvg) laserSvg.classList.add("is-short");
     root.classList.add("is-leaving");
     document.body.classList.remove("splash-lock");
     setTimeout(() => {
@@ -104,11 +58,6 @@
     root.setAttribute("aria-hidden", "false");
     document.body.classList.add("splash-lock");
     openedAt = Date.now();
-
-    requestAnimationFrame(() => {
-      updateLaser();
-      requestAnimationFrame(updateLaser);
-    });
 
     if (skipBtn) {
       skipBtn.hidden = true;
@@ -159,8 +108,6 @@
       closeSplash();
     }
   });
-
-  window.addEventListener("resize", updateLaser);
 
   // DEMO: always show splash on homepage load
   openSplash();
