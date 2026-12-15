@@ -1,9 +1,9 @@
 /**
  * IKSCRANE splash intro — DEMO mode: show on every load.
- * Skip, Esc, overlay KP; hard-cap 4s; prefers-reduced-motion.
+ * Skip, Esc, overlay KP; hard-cap ~4.8s; prefers-reduced-motion.
  */
 (function () {
-  const HARD_CAP_MS = 4000;
+  const HARD_CAP_MS = 4800;
   const SKIP_VISIBLE_MS = 400;
   const BG_CLICK_MS = 800;
   const FADE_MS = 320;

@@ -1,0 +1,109 @@
+/* Splash fix: full black frame, no inset crop (video is 9:16) */
+.splash {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: var(--splash-z, 100) !important;
+  background: #000 !important;
+  display: block !important;
+  opacity: 1;
+  transition: opacity 320ms ease;
+}
+
+.splash[hidden] {
+  display: none !important;
+}
+
+.splash.is-leaving {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Full viewport stage — entire laser splash visible, sides letterbox black */
+.splash__stage {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  background: #000 !important;
+  box-shadow: none !important;
+}
+
+.splash__video {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  display: block !important;
+  background: #000 !important;
+}
+
+.splash__ui {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 3 !important;
+  pointer-events: none !important;
+}
+
+.splash__skip {
+  pointer-events: auto !important;
+  position: absolute !important;
+  top: 1rem !important;
+  right: 1rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  background: rgba(0, 0, 0, 0.45) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+.splash__skip:hover {
+  border-color: #fff !important;
+  color: #fff !important;
+  background: rgba(0, 0, 0, 0.7) !important;
+}
+
+/* CTAs at top so laser title at bottom of 9:16 video stays visible */
+.splash__actions {
+  pointer-events: auto !important;
+  position: absolute !important;
+  left: 1rem !important;
+  top: 1rem !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0.75rem 1rem !important;
+}
+
+.splash__tel {
+  color: rgba(255, 255, 255, 0.92) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35) !important;
+  background: transparent !important;
+  padding: 0.2rem 0 !important;
+  border-radius: 0 !important;
+}
+
+.splash__tel:hover {
+  color: #fff !important;
+  border-bottom-color: var(--brand, #e86a12) !important;
+}
+
+@media (max-width: 640px) {
+  .splash__actions {
+    left: 0.75rem !important;
+    top: 3.6rem !important;
+    right: 0.75rem !important;
+  }
+}

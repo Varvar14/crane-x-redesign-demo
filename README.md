@@ -1,11 +1,11 @@
-# IKSCRANE / Crane-X — redesign demo
+﻿# IKSCRANE / Crane-X — redesign demo
 
 Public visual demo of the v1 redesign: laser splash → industrial hero → offer funnel.
 
 - Brand: **IKSCRANE**
 - Stack: static HTML/CSS/JS
 - Live: https://varvar14.github.io/crane-x-redesign-demo/
-- Splash: plays on every load (demo mode); Skip + «Получить КП»; hard-cap 4s; video stage ≈ **60% viewport** (2× prior), centered on the **same light industrial site background** (no logo on splash); respects `prefers-reduced-motion`
+- Splash: full-viewport **black** (blends with laser video); entire frame via `object-fit: contain` — no crop, no inset screen; Skip + KP at top so bottom laser title is clear; hard-cap ~4.8s; respects `prefers-reduced-motion`
 
 ## Pages
 
