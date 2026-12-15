@@ -103,6 +103,9 @@ h3,
   max-height: 56px;
   width: auto;
   object-fit: contain;
+  background: transparent;
+  /* Avoid browser painting a white box around transparent PNG */
+  mix-blend-mode: normal;
 }
 
 .logo__text {
@@ -1864,19 +1867,14 @@ a.parts-tag {
   }
 
   .splash__stage {
-    width: min(42vw, calc(28vh * 16 / 9), 320px);
-    max-width: 42vw;
-    max-height: 28vh;
+    width: min(78vw, calc(52vh * 16 / 9), 560px);
+    max-width: 78vw;
+    max-height: 52vh;
   }
 
   .splash__video {
-    max-width: 42vw;
-    max-height: 28vh;
-  }
-
-  .splash__mark {
-    top: calc(50% - 14vh - 2.75rem);
-    width: min(56px, 16vw);
+    max-width: 78vw;
+    max-height: 52vh;
   }
 
   .phone {
@@ -1922,7 +1920,10 @@ a.parts-tag {
   position: fixed;
   inset: 0;
   z-index: var(--splash-z);
-  background: #0a0e14;
+  /* Same atmosphere as site body — not pure black */
+  background:
+    radial-gradient(1100px 480px at 8% -8%, rgba(232, 106, 18, 0.07), transparent 55%),
+    linear-gradient(180deg, #eceff2 0%, var(--paper) 42%, #e4e9ee 100%);
   display: grid;
   place-items: center;
   opacity: 1;
@@ -1938,42 +1939,30 @@ a.parts-tag {
   pointer-events: none;
 }
 
-/* Centered stage ≈ 30% viewport — never full-bleed dominate */
+/* Centered stage ≈ 60% viewport (2× previous 30%) */
 .splash__stage {
   position: relative;
   z-index: 1;
-  width: min(30vw, calc(30vh * 16 / 9), 420px);
-  max-width: 30vw;
-  max-height: 30vh;
+  width: min(60vw, calc(60vh * 16 / 9), 840px);
+  max-width: 60vw;
+  max-height: 60vh;
   aspect-ratio: 16 / 9;
   display: grid;
   place-items: center;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 60px rgba(0, 0, 0, 0.45);
-  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(20, 28, 36, 0.12), 0 18px 48px rgba(20, 28, 36, 0.18);
+  border-radius: var(--radius);
   overflow: hidden;
-  background: #000;
+  background: transparent;
 }
 
 .splash__video {
   width: 100%;
   height: 100%;
-  max-width: 30vw;
-  max-height: 30vh;
+  max-width: 60vw;
+  max-height: 60vh;
   object-fit: contain;
   display: block;
-  background: #000;
-}
-
-.splash__mark {
-  position: absolute;
-  top: calc(50% - 15vh - 3.25rem);
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 2;
-  width: min(72px, 14vw);
-  height: auto;
-  opacity: 0.92;
-  pointer-events: none;
+  background: transparent;
 }
 
 .splash__ui {
@@ -1989,9 +1978,9 @@ a.parts-tag {
   top: 1rem;
   right: 1rem;
   padding: 0.55rem 0.9rem;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  background: rgba(12, 18, 26, 0.45);
-  color: #fff;
+  border: 1px solid rgba(20, 28, 36, 0.28);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--ink);
   font-family: var(--font-body);
   font-weight: 700;
   font-size: 0.88rem;
@@ -1999,11 +1988,13 @@ a.parts-tag {
   text-transform: uppercase;
   border-radius: var(--radius);
   cursor: pointer;
+  box-shadow: 0 4px 16px rgba(20, 28, 36, 0.1);
 }
 
 .splash__skip:hover {
-  border-color: #fff;
-  background: rgba(12, 18, 26, 0.7);
+  border-color: var(--brand);
+  color: var(--brand);
+  background: #fff;
 }
 
 .splash__actions {
@@ -2024,15 +2015,18 @@ a.parts-tag {
 }
 
 .splash__tel {
-  color: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
   font-weight: 700;
   letter-spacing: 0.03em;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  border-bottom: 1px solid rgba(20, 28, 36, 0.28);
   padding-bottom: 2px;
+  background: rgba(255, 255, 255, 0.82);
+  padding: 0.35rem 0.55rem;
+  border-radius: var(--radius);
 }
 
 .splash__tel:hover {
-  color: #fff;
+  color: var(--brand);
   border-bottom-color: var(--brand);
 }
 
@@ -2041,15 +2035,15 @@ body.splash-lock {
 }
 
 .nav-parts-btn--secondary {
-  background: transparent;
-  color: var(--ink);
-  border: 1px solid var(--line);
+  background: var(--ink);
+  color: #fff !important;
+  border: 1px solid var(--ink);
 }
 
 .nav-parts-btn--secondary:hover {
+  background: var(--brand);
   border-color: var(--brand);
-  color: var(--brand);
-  background: transparent;
+  color: #fff !important;
 }
 
 .burger__icon {

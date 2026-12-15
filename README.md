@@ -5,7 +5,7 @@ Public visual demo of the v1 redesign: laser splash → industrial hero → offe
 - Brand: **IKSCRANE**
 - Stack: static HTML/CSS/JS
 - Live: https://varvar14.github.io/crane-x-redesign-demo/
-- Splash: plays on every load (demo mode); Skip + «Получить КП» on overlay; hard-cap 4s; video stage ≈ **30% viewport**, centered on dark backdrop; respects `prefers-reduced-motion`
+- Splash: plays on every load (demo mode); Skip + «Получить КП»; hard-cap 4s; video stage ≈ **60% viewport** (2× prior), centered on the **same light industrial site background** (no logo on splash); respects `prefers-reduced-motion`
 
 ## Pages
 
