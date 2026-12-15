@@ -2011,7 +2011,7 @@ a.parts-tag {
 .splash__ui {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 3;
   pointer-events: none;
 }
 
