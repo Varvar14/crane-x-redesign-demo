@@ -573,6 +573,25 @@ body.splash-done .hero__content {
   transition: transform 0.55s ease;
 }
 
+.model-card__visual--product {
+  background: #f3f5f7;
+}
+
+.model-card__visual--product img {
+  object-fit: contain;
+  padding: 0.35rem;
+}
+
+.catalog-grid--types {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+  .catalog-grid--types {
+    grid-template-columns: 1fr;
+  }
+}
+
 .model-card:hover .model-card__visual img {
   transform: scale(1.04);
 }
