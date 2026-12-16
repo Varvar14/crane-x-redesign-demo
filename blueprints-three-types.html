@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Чертежи: оголовочный · безоголовочный · быстромонтируемый</title>
+  <style>
+    body { margin:0; font:16px/1.45 "Segoe UI",system-ui,sans-serif; color:#15202b; background:#eef1f4; }
+    header { background:#15202b; color:#fff; padding:1.1rem 1.25rem; }
+    header h1 { margin:0 0 .35rem; font-size:1.25rem; }
+    header p { margin:0; opacity:.85; font-size:.92rem; }
+    .wrap { max-width:1200px; margin:0 auto; padding:1.25rem; display:grid; gap:1.25rem; }
+    @media (min-width:900px) { .wrap { grid-template-columns:1fr 1fr 1fr; } }
+    figure { margin:0; background:#fff; border:1px solid #d5dde6; border-radius:4px; overflow:hidden; }
+    figure img { width:100%; display:block; background:#fff; }
+    figcaption { padding:.75rem .9rem 1rem; border-top:1px solid #e8ecf0; }
+    figcaption strong { display:block; margin-bottom:.25rem; color:#e57a00; letter-spacing:.04em; text-transform:uppercase; font-size:.78rem; }
+    figcaption span { font-weight:700; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Три типа — чертежи в одном стиле</h1>
+    <p>Синий blueprint на белом: оголовочный и безоголовочный сделаны под ваш образец быстромонтируемого.</p>
+  </header>
+  <div class="wrap">
+    <figure>
+      <img src="assets/img/blueprints/topkit.jpg" alt="Оголовочный кран — чертёж" />
+      <figcaption>
+        <strong>1 · Оголовочный</strong>
+        <span>A-frame + оттяжки к стреле</span>
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="assets/img/blueprints/flat-top.jpg" alt="Безоголовочный кран — чертёж" />
+      <figcaption>
+        <strong>2 · Безоголовочный</strong>
+        <span>Плоский верх, без оголовка</span>
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="assets/img/blueprints/self-erecting.png" alt="Быстромонтируемый кран — чертёж" />
+      <figcaption>
+        <strong>3 · Быстромонтируемый</strong>
+        <span>Ваш исходный образец</span>
+      </figcaption>
+    </figure>
+  </div>
+</body>
+</html>
